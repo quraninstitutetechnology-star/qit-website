@@ -8,6 +8,7 @@ import {
   experienceOptions,
   majorFieldOptions,
   pakistanCities,
+  studentQualificationOptions,
 } from "@/lib/registration";
 
 const inputCls =
@@ -92,6 +93,8 @@ export default function RegistrationForms({
           ["Age", get("age")],
           ["Gender", get("gender")],
           ["Country", get("country")],
+          ["City", get("city")],
+          ["Class / Last Degree Qualification", get("studentQualification")],
           ["Course", get("course")],
           ["Teacher Preference", get("teacherPref")],
           ["Preferred Timing", get("timing")],
@@ -244,6 +247,26 @@ export default function RegistrationForms({
           </Field>
           <Field label={t("country")} optionalText={t("optional")}>
             <input name="country" className={inputCls} autoComplete="country-name" />
+          </Field>
+          <Field label={t("city")} required optionalText={t("optional")}>
+            <select name="city" required defaultValue="" className={inputCls} autoComplete="address-level2">
+              <option value="">— {t("selectOne")} —</option>
+              {pakistanCities.map((o) => (
+                <option key={o} value={o}>
+                  {o}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field label={t("studentQualification")} required optionalText={t("optional")}>
+            <select name="studentQualification" required defaultValue="" className={inputCls}>
+              <option value="">— {t("selectOne")} —</option>
+              {studentQualificationOptions.map((o) => (
+                <option key={o} value={o}>
+                  {o}
+                </option>
+              ))}
+            </select>
           </Field>
           <div className="sm:col-span-2">
             <Field label={t("course")} required optionalText={t("optional")}>
